@@ -282,7 +282,7 @@ private fun ProjectIcon(kind: IconKind, modifier: Modifier = Modifier, tint: Col
         painter = painterResource(asset),
         contentDescription = null,
         contentScale = ContentScale.Fit,
-        colorFilter = tint?.let(ColorFilter::tint),
+        colorFilter = tint?.let { ColorFilter.tint(it) },
         modifier = modifier.size(25.dp)
     )
 }
