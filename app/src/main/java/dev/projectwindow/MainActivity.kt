@@ -11,7 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,7 +52,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -175,7 +176,6 @@ private fun ProjectWindowApp(
 
     Box(
         Modifier.fillMaxSize()
-            .background(Brush.linearGradient(listOf(top, bottom, Color(0xFF07152D))))
             .onPreviewKeyEvent { event ->
                 if (event.type == KeyEventType.KeyDown && event.key == Key.Escape) {
                     panel = DesktopPanel.NONE
@@ -183,17 +183,14 @@ private fun ProjectWindowApp(
                 } else false
             }
     ) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawCircle(
-                brush = Brush.radialGradient(
-                    listOf(Color(0xAA2E9BFF), Color(0x332E9BFF), Color.Transparent),
-                    center = Offset(size.width * .63f, size.height * .43f),
-                    radius = size.minDimension * .68f
-                ),
-                radius = size.minDimension * .68f,
-                center = Offset(size.width * .63f, size.height * .43f)
-            )
-            drawCircle(Color(0x2226B9FF), size.minDimension * .34f, Offset(size.width * .22f, size.height * .76f))
+        Image(
+            painter = painterResource(R.drawable.windows11_bloom),
+            contentDescription = "Windows 11 Bloom wallpaper",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        if (darkMode) {
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.20f)))
         }
 
         Column(
@@ -270,62 +267,22 @@ private fun ProjectWindowApp(
 }
 
 @Composable
-private fun ProjectIcon(kind: IconKind, modifier: Modifier = Modifier, tint: Color = Color(0xFF1769C2)) {
-    Canvas(modifier.size(25.dp)) {
-        val line = size.minDimension * .09f
-        val stroke = Stroke(width = line, cap = StrokeCap.Round)
-        when (kind) {
-            IconKind.WINDOWS -> {
-                val gap = size.width * .09f
-                val pane = (size.width - gap) / 2f
-                drawRect(tint, Offset(0f, 0f), Size(pane, pane), style = stroke)
-                drawRect(tint, Offset(pane + gap, 0f), Size(pane, pane), style = stroke)
-                drawRect(tint, Offset(0f, pane + gap), Size(pane, pane), style = stroke)
-                drawRect(tint, Offset(pane + gap, pane + gap), Size(pane, pane), style = stroke)
-            }
-            IconKind.FOLDER -> {
-                drawRoundRect(tint, Offset(size.width * .08f, size.height * .22f),
-                    Size(size.width * .84f, size.height * .64f), CornerRadius(5f), style = stroke)
-                drawLine(tint, Offset(size.width * .1f, size.height * .36f),
-                    Offset(size.width * .9f, size.height * .36f), line)
-            }
-            IconKind.SETTINGS -> {
-                drawCircle(tint, size.minDimension * .34f, style = stroke)
-                drawCircle(tint, size.minDimension * .10f)
-                for (i in 0 until 8) {
-                    val angle = Math.toRadians(i * 45.0)
-                    val x = kotlin.math.cos(angle).toFloat()
-                    val y = kotlin.math.sin(angle).toFloat()
-                    drawLine(tint,
-                        Offset(center.x + x * size.minDimension * .38f, center.y + y * size.minDimension * .38f),
-                        Offset(center.x + x * size.minDimension * .49f, center.y + y * size.minDimension * .49f), line)
-                }
-            }
-            IconKind.SEARCH -> {
-                drawCircle(tint, size.minDimension * .30f, Offset(size.width * .4f, size.height * .4f), style = stroke)
-                drawLine(tint, Offset(size.width * .62f, size.height * .62f),
-                    Offset(size.width * .9f, size.height * .9f), line * 1.4f)
-            }
-            IconKind.TASK_VIEW -> {
-                drawRoundRect(tint, Offset(size.width * .08f, size.height * .15f),
-                    Size(size.width * .84f, size.height * .70f), CornerRadius(4f), style = stroke)
-                drawLine(tint, Offset(size.width * .5f, size.height * .16f),
-                    Offset(size.width * .5f, size.height * .84f), line)
-            }
-            IconKind.FILE -> {
-                drawRoundRect(tint, Offset(size.width * .2f, size.height * .08f),
-                    Size(size.width * .6f, size.height * .84f), CornerRadius(3f), style = stroke)
-                for (i in 0..2) drawLine(tint,
-                    Offset(size.width * .32f, size.height * (.38f + i * .16f)),
-                    Offset(size.width * .68f, size.height * (.38f + i * .16f)), line)
-            }
-            IconKind.APP -> {
-                drawRoundRect(tint, Offset(size.width * .1f, size.height * .1f),
-                    Size(size.width * .8f, size.height * .8f), CornerRadius(6f), style = stroke)
-                drawCircle(tint, size.minDimension * .11f)
-            }
-        }
+private fun ProjectIcon(kind: IconKind, modifier: Modifier = Modifier) {
+    val asset = when (kind) {
+        IconKind.WINDOWS -> R.drawable.ic_fluent_window_24_regular
+        IconKind.FOLDER -> R.drawable.ic_fluent_folder_24_filled
+        IconKind.SETTINGS -> R.drawable.ic_fluent_settings_24_regular
+        IconKind.SEARCH -> R.drawable.ic_fluent_search_24_regular
+        IconKind.TASK_VIEW -> R.drawable.ic_fluent_task_view_24_regular
+        IconKind.FILE -> R.drawable.ic_fluent_document_24_regular
+        IconKind.APP -> R.drawable.ic_fluent_apps_24_regular
     }
+    Image(
+        painter = painterResource(asset),
+        contentDescription = null,
+        contentScale = ContentScale.Fit,
+        modifier = modifier.size(25.dp)
+    )
 }
 
 @Composable
@@ -498,7 +455,7 @@ private fun SearchField(value: String, onChange: (String) -> Unit, hint: String)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ProjectIcon(IconKind.SEARCH, tint = Color(0xFF52667D))
+        ProjectIcon(IconKind.SEARCH)
         Spacer(Modifier.width(9.dp))
         Box(Modifier.weight(1f)) {
             if (value.isEmpty()) Text(hint, color = Color(0xFF8290A0), fontSize = 12.sp)

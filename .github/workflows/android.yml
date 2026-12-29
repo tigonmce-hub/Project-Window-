@@ -25,6 +25,34 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.6.0'
+      - name: Prepare Windows 11 image and Fluent PNG assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          OUT="app/src/main/res/drawable-nodpi"
+          mkdir -p "$OUT"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://cdn.wallpaperhub.app/cloudcache/d/7/b/8/8/0/d7b880d4b85ccbb6bb6e593e0bd1a6369d584a95.png" \
+            --output "$OUT/windows11_bloom.png"
+          test -s "$OUT/windows11_bloom.png"
+          BASE="https://raw.githubusercontent.com/microsoft/fluentui-system-icons/main/assets"
+          fetch_icon() {
+            local folder="$1" file="$2" name="$3"
+            folder="${folder// /%20}"
+            curl --fail --location --retry 3 "$BASE/$folder/SVG/$file" -o "/tmp/$name.svg"
+            rsvg-convert -w 96 -h 96 "/tmp/$name.svg" -o "$OUT/$name.png"
+            test -s "$OUT/$name.png"
+          }
+          fetch_icon "Window" "ic_fluent_window_24_filled.svg" "ic_fluent_window_24_regular"
+          fetch_icon "Folder" "ic_fluent_folder_24_filled.svg" "ic_fluent_folder_24_filled"
+          fetch_icon "Settings" "ic_fluent_settings_24_filled.svg" "ic_fluent_settings_24_regular"
+          fetch_icon "Search" "ic_fluent_search_24_filled.svg" "ic_fluent_search_24_regular"
+          fetch_icon "Task View" "ic_fluent_task_view_24_filled.svg" "ic_fluent_task_view_24_regular"
+          fetch_icon "Document" "ic_fluent_document_24_filled.svg" "ic_fluent_document_24_regular"
+          fetch_icon "Apps" "ic_fluent_apps_24_filled.svg" "ic_fluent_apps_24_regular"
+
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
       - name: Upload debug APK
