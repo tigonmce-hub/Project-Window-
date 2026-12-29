@@ -49,7 +49,7 @@ jobs:
           fetch_icon "Folder" "ic_fluent_folder_24_filled.svg" "ic_fluent_folder_24_filled"
           fetch_icon "Settings" "ic_fluent_settings_24_filled.svg" "ic_fluent_settings_24_regular"
           fetch_icon "Search" "ic_fluent_search_24_filled.svg" "ic_fluent_search_24_regular"
-          fetch_icon "Task View" "ic_fluent_task_view_24_filled.svg" "ic_fluent_task_view_24_regular"
+          fetch_icon "Window" "ic_fluent_window_24_filled.svg" "ic_fluent_task_view_24_regular"
           fetch_icon "Document" "ic_fluent_document_24_filled.svg" "ic_fluent_document_24_regular"
           fetch_icon "Apps" "ic_fluent_apps_24_filled.svg" "ic_fluent_apps_24_regular"
 
