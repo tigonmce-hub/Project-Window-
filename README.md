@@ -4,28 +4,38 @@
 
 Project Window is a free Android launcher project focused on recreating the essential Windows 11 desktop experience with real Android integrations.
 
-## Current status
+## Current implementation — 0.2.0
 
-This repository is at the initial implementation stage. The first milestone establishes the Android application, Compose-based desktop shell, and automated debug build.
+- Android HOME/launcher intent filter.
+- Windows-inspired desktop and translucent taskbar.
+- Functional Start panel populated from launchable Android apps.
+- App search by visible app name or package name.
+- Launch installed Android apps from Start and Search.
+- File Explorer based on Android's Storage Access Framework.
+- Persisted user-selected folder access.
+- Browse folders and open files through Android content providers.
+- Create folders in the selected directory.
+- Basic Settings panel and desktop appearance toggle.
+- Escape key closes the active panel.
+- GitHub Actions debug APK workflow.
 
-## Development
+## Platform model
 
-- Kotlin
-- Jetpack Compose
-- Android Gradle Plugin
-- Gradle
-- GitHub Actions
-
-## Scope
-
-The launcher will progressively implement the desktop, Start menu, taskbar, app search, file manager, settings, mouse/keyboard interactions, and optional Shizuku integration.
-
-This is an Android launcher, not a Windows operating-system port. Android platform restrictions will be documented and respected.
+This is a launcher and desktop shell running on Android, not a Windows OS port. Android controls app process lifecycle, system settings, notification shade, external app windowing, and protected storage areas. The launcher uses public Android APIs and asks the user to select storage locations.
 
 ## Build
 
-The GitHub Actions workflow builds the debug APK. See the Actions tab for build results and downloadable artifacts.
+The GitHub Actions workflow builds a debug APK on pushes to main and manual workflow dispatches. Check the Actions tab for the result and APK artifact.
 
-## License and assets
+## Roadmap
 
-Third-party code and assets must be reviewed for license compatibility before inclusion. Microsoft trademarks and proprietary Windows assets are not included or implied.
+1. Refine desktop interactions and persistent icon placement.
+2. Add app icons, task switching, and richer context menus.
+3. Expand file operations (copy, move, rename, delete, share).
+4. Add file search and recent locations.
+5. Add settings persistence, accessibility options, and input shortcuts.
+6. Evaluate optional Shizuku integration only for capabilities unavailable through standard Android APIs.
+
+## Assets and licensing
+
+The current wallpaper and interface iconography are drawn in-app and are original approximations. No proprietary Windows wallpaper, application icons, fonts, or executable code are bundled. Third-party code and assets must be reviewed for license compatibility before inclusion.
