@@ -1,1 +1,0 @@
-Project Window CI workflow repair checkpoint: Fluent icon download paths validated against the Microsoft Fluent UI System Icons repository. The build must complete before an APK is considered deliverable.
