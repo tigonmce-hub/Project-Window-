@@ -55,6 +55,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -267,7 +268,7 @@ private fun ProjectWindowApp(
 }
 
 @Composable
-private fun ProjectIcon(kind: IconKind, modifier: Modifier = Modifier) {
+private fun ProjectIcon(kind: IconKind, modifier: Modifier = Modifier, tint: Color? = null) {
     val asset = when (kind) {
         IconKind.WINDOWS -> R.drawable.ic_fluent_window_24_regular
         IconKind.FOLDER -> R.drawable.ic_fluent_folder_24_filled
@@ -281,6 +282,7 @@ private fun ProjectIcon(kind: IconKind, modifier: Modifier = Modifier) {
         painter = painterResource(asset),
         contentDescription = null,
         contentScale = ContentScale.Fit,
+        colorFilter = tint?.let(ColorFilter::tint),
         modifier = modifier.size(25.dp)
     )
 }
