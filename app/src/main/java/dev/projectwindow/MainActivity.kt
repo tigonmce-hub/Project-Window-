@@ -120,6 +120,7 @@ class MainActivity : ComponentActivity() {
                 val activity = info.activityInfo ?: return@mapNotNull null
                 InstalledApp(info.loadLabel(packageManager).toString(), activity.packageName)
             }
+            .filter { it.packageName != packageName }
             .distinctBy { it.packageName }
             .sortedBy { it.label.lowercase() }
     }
@@ -345,7 +346,7 @@ private fun Taskbar(
     date: String,
     onStart: () -> Unit,
     onSearch: () -> Unit,
-    onTaskView: () -> Unit,
+    onExplorer: () -> Unit,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -358,8 +359,7 @@ private fun Taskbar(
         Spacer(Modifier.weight(1f))
         TaskbarButton(IconKind.WINDOWS, "Start", onStart)
         TaskbarButton(IconKind.SEARCH, "Search", onSearch)
-        TaskbarButton(IconKind.TASK_VIEW, "Task view", onTaskView)
-        TaskbarButton(IconKind.FOLDER, "Files", onTaskView)
+        TaskbarButton(IconKind.FOLDER, "Files", onExplorer)
         TaskbarButton(IconKind.SETTINGS, "Settings", onSettings)
         Spacer(Modifier.weight(1f))
         Column(
